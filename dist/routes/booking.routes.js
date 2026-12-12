@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const booking_controller_1 = require("../controllers/booking.controller");
+const auth_1 = require("../middleware/auth");
+const validate_1 = require("../middleware/validate");
+const schemas_1 = require("../validation/schemas");
+const router = (0, express_1.Router)();
+router.get('/', auth_1.authenticate, booking_controller_1.getBookings);
+router.post('/', auth_1.authenticate, (0, validate_1.validate)(schemas_1.createBookingSchema), booking_controller_1.createBooking);
+router.patch('/:bookingId', auth_1.authenticate, (0, validate_1.validate)(schemas_1.updateBookingSchema), booking_controller_1.updateBooking);
+router.patch('/:bookingId/status', auth_1.authenticate, (0, validate_1.validate)(schemas_1.updateStatusSchema), booking_controller_1.updateBookingStatus);
+router.delete('/:bookingId', auth_1.authenticate, booking_controller_1.cancelBooking);
+router.patch('/:bookingId/deposit', auth_1.authenticate, (0, validate_1.validate)(schemas_1.updateDepositSchema), booking_controller_1.updateDepositStatus);
+exports.default = router;

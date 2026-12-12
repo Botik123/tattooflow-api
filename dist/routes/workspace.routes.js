@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const workspace_controller_1 = require("../controllers/workspace.controller");
+const auth_1 = require("../middleware/auth");
+const validate_1 = require("../middleware/validate");
+const schemas_1 = require("../validation/schemas");
+const router = (0, express_1.Router)();
+router.get('/seats', auth_1.authenticate, workspace_controller_1.getSeats);
+router.get('/day', auth_1.authenticate, workspace_controller_1.getWorkspaceDay);
+router.get('/seats/:seatId/slots', auth_1.authenticate, workspace_controller_1.getSeatSlots);
+router.post('/seats/:seatId/reserve', auth_1.authenticate, (0, validate_1.validate)(schemas_1.reserveSeatSchema), workspace_controller_1.reserveSeat);
+exports.default = router;
